@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body,
+html {
+  height: 100%;
+}
+
+/* Hide npm install notifications and dev popups */
+[class*="npm-install"],
+[class*="install-notification"],
+[id*="npm-install"],
+[data-notification*="npm"],
+.dev-notification,
+.install-banner {
+  display: none !important;
+}
+
+/* Enhanced CopilotKit Chat Styling */
+[data-copilotkit-chat-container] {
+  border-radius: 24px !important;
+  overflow: hidden !important;
+}
+
+/* Chat messages styling */
+[data-copilotkit-message] {
+  border-radius: 16px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  transition: all 0.2s ease !important;
+}
+
+[data-copilotkit-message]:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+  transform: translateY(-1px);
+}
+
+/* User messages */
+[data-copilotkit-message][data-role="user"] {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3) !important;
+}
+
+/* Assistant messages */
+[data-copilotkit-message][data-role="assistant"] {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e3e7ed 100%) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Input area styling */
+[data-copilotkit-input-container] {
+  border-radius: 16px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+  border: 2px solid rgba(102, 126, 234, 0.2) !important;
+  transition: all 0.3s ease !important;
+}
+
+[data-copilotkit-input-container]:focus-within {
+  border-color: rgba(102, 126, 234, 0.6) !important;
+  box-shadow: 0 6px 24px rgba(102, 126, 234, 0.2) !important;
+  transform: translateY(-2px);
+}
+
+/* Suggestion buttons */
+[data-copilotkit-suggestion] {
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f5f7fa 100%) !important;
+  border: 1.5px solid rgba(102, 126, 234, 0.3) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  transition: all 0.2s ease !important;
+  font-weight: 500 !important;
+}
+
+[data-copilotkit-suggestion]:hover {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4) !important;
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Send button */
+[data-copilotkit-send-button] {
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3) !important;
+  transition: all 0.2s ease !important;
+}
+
+[data-copilotkit-send-button]:hover {
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5) !important;
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Scrollbar styling */
+[data-copilotkit-messages]::-webkit-scrollbar {
+  width: 8px;
+}
+
+[data-copilotkit-messages]::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+[data-copilotkit-messages]::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10px;
+}
+
+[data-copilotkit-messages]::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* Loading animation enhancement */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 40px rgba(102, 126, 234, 0.6);
+  }
+}
+
+[data-copilotkit-loading] {
+  animation: pulse-glow 2s ease-in-out infinite;
+}

@@ -1,0 +1,46 @@
+# Environment & secrets
+.env
+.env.*
+
+# Claude Code
+.claude/
+
+# Google ADK
+.adk/
+
+# Test files
+test_*
+
+# Node.js
+node_modules/
+.next/
+out/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Docker
+open-webui/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Generated status/fix files
+ALL_FIXES_COMPLETE.md
+FINAL_STATUS.md
+FIXES_APPLIED.md
+GET_NEWSAPI_KEY.md
+IMPROVEMENTS.md
+LIVE_GAMES_FIX.md
+MIGRATION_COMPLETE.md
+NEWS_AND_CRICKET_FIXES.md
+TOOL_REGISTRATION_FIX.md

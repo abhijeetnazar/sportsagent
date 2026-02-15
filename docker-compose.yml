@@ -1,0 +1,68 @@
+services:
+  backend:
+    build:
+      context: ./agent
+    container_name: betting-agent
+    ports:
+      - "${BACKEND_PORT}:8000"
+    env_file:
+      - .env
+    
+  frontend:
+    build:
+      context: ./frontend
+    container_name: betting-ui
+    ports:
+      - "${FRONTEND_PORT}:3000"
+    depends_on:
+      - backend
+    env_file:
+      - .env
+    environment:
+      - NEXT_PUBLIC_COPILOT_RUNTIME_URL=${NEXT_PUBLIC_COPILOT_RUNTIME_URL}
+      - BACKEND_URL=${BACKEND_URL}
+
+  chatbot:
+    build:
+      context: ./chatbot-ui
+    container_name: betting-chatbot
+    ports:
+      - "3001:3000"
+    depends_on:
+      - backend
+    env_file:
+      - .env
+    environment:
+      - NEXT_PUBLIC_COPILOT_RUNTIME_URL=${NEXT_PUBLIC_COPILOT_RUNTIME_URL}
+      - BACKEND_URL=${BACKEND_URL}
+
+  openai-adapter:
+    build:
+      context: ./agent
+      dockerfile: Dockerfile.adapter
+    container_name: openai-adapter
+    ports:
+      - "${ADAPTER_PORT}:8001"
+    depends_on:
+      - backend
+    env_file:
+      - .env
+    environment:
+      - ADK_BACKEND_URL=${ADK_BACKEND_URL}
+      - ADAPTER_PORT=8001
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    ports:
+      - "${OPEN_WEBUI_PORT}:8080"
+    volumes:
+      - open-webui:/app/backend/data
+    environment:
+      - OPENAI_API_BASE_URL=${OPENAI_API_BASE_URL}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    depends_on:
+      - openai-adapter
+
+volumes:
+  open-webui:

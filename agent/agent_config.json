@@ -1,0 +1,9 @@
+{
+  "name": "SportsBot",
+  "description": "An AI-powered sports dashboard that provides live scoreboards, schedules, news, team info, league standings, player rosters, and league browsing across 20+ leagues via TheSportsDB and NewsAPI.",
+  "allowed_numbers": [
+    "919975452296",
+    "31628393986",
+    "919916910175"
+  ]
+}
