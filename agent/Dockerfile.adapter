@@ -2,6 +2,9 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
+# Upgrade pip and wheel to fix CVE-2025-8869 and CVE-2026-24049
+RUN pip install --no-cache-dir --upgrade pip==25.3 wheel==0.46.2
+
 # Copy adapter requirements
 COPY requirements-adapter.txt .
 

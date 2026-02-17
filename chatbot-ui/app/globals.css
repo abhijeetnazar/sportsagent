@@ -37,6 +37,29 @@ html {
 [data-copilotkit-chat-container] {
   border-radius: 24px !important;
   overflow: hidden !important;
+  padding-bottom: 24px !important;
+}
+
+/* Hide CopilotKit Branding - narrowed down to specific branding elements only */
+p.poweredBy,
+.copilotKitBranding,
+.copilot-kit-branding,
+footer a[href*="copilotkit.ai"] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* UI Refinement: Lifting chat input from bottom */
+.copilotKitInputContainer,
+[class*="copilotKitInputContainer"],
+[data-copilotkit-input-container] {
+  padding-bottom: 24px !important;
 }
 
 /* Chat messages styling */
@@ -130,10 +153,13 @@ html {
 
 /* Loading animation enhancement */
 @keyframes pulse-glow {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
     box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
   }
+
   50% {
     opacity: 0.8;
     box-shadow: 0 0 40px rgba(102, 126, 234, 0.6);

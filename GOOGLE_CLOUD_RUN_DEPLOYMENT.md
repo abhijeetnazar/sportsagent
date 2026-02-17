@@ -7,13 +7,100 @@ This guide walks through deploying each SportsAgent service to Google Cloud Run 
 ## Prerequisites
 
 - **Google Cloud account** with billing enabled
-- **Google Cloud SDK** (`gcloud`) installed and authenticated
+- **Google Cloud SDK** (`gcloud`) installed — [Install guide](https://cloud.google.com/sdk/docs/install)
 - **Docker** installed locally (for building images)
 - **Google API Key** for Gemini — get one at [Google AI Studio](https://makersuite.google.com/app/apikey)
-- A GCP project selected:
-  ```bash
-  gcloud config set project YOUR_PROJECT_ID
-  ```
+
+---
+
+## GCloud Setup & Authentication
+
+### First-Time Setup
+
+Install the SDK, then initialize:
+
+```bash
+gcloud init
+```
+
+This walks you through login, project selection, and default region interactively.
+
+### Authenticate Your Account
+
+```bash
+# Login with your Google account (opens browser)
+gcloud auth login
+
+# Verify who you're logged in as
+gcloud auth list
+```
+
+### Create or Use a Named Configuration (Profile)
+
+Configurations let you switch between different accounts/projects easily:
+
+```bash
+# Create a new config profile (e.g., for this project)
+gcloud config configurations create sportsagent
+
+# Set the account for this profile
+gcloud config set account your-email@gmail.com
+
+# Set the project
+gcloud config set project YOUR_PROJECT_ID
+
+# Set default region (Cloud Run region)
+gcloud config set run/region us-central1
+```
+
+Switch between profiles:
+
+```bash
+# List all profiles
+gcloud config configurations list
+
+# Switch to a profile
+gcloud config configurations activate sportsagent
+
+# Check active config
+gcloud config list
+```
+
+### Set Your Project
+
+If you already have a project:
+
+```bash
+gcloud config set project YOUR_PROJECT_ID
+```
+
+Or create a new one:
+
+```bash
+# Create a new project
+gcloud projects create sportsagent-prod --name="SportsAgent"
+
+# Set it as active
+gcloud config set project sportsagent-prod
+
+# Enable billing (required for Cloud Run)
+# Go to: https://console.cloud.google.com/billing
+# Link the project to a billing account
+```
+
+### Authenticate Docker for Artifact Registry
+
+```bash
+gcloud auth configure-docker us-central1-docker.pkg.dev
+```
+
+### Verify Everything
+
+```bash
+echo "Account:  $(gcloud config get-value account)"
+echo "Project:  $(gcloud config get-value project)"
+echo "Region:   $(gcloud config get-value run/region)"
+```
 
 ---
 
@@ -57,11 +144,7 @@ gcloud artifacts repositories create sportsagent \
   --description="SportsAgent container images"
 ```
 
-Configure Docker to authenticate with Artifact Registry:
-
-```bash
-gcloud auth configure-docker us-central1-docker.pkg.dev
-```
+> Docker authentication for Artifact Registry was already configured in the [GCloud Setup](#authenticate-docker-for-artifact-registry) section above.
 
 ---
 

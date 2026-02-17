@@ -140,8 +140,8 @@ function HitlOptionCard({
 
   const layoutStyle: React.CSSProperties =
     layout === "column" ? { display: "flex", flexDirection: "column", gap: 6 } :
-    layout === "row" ? { display: "flex", flexDirection: "row", gap: 8, flexWrap: "wrap" } :
-    { display: "flex", flexWrap: "wrap", gap: 8 };
+      layout === "row" ? { display: "flex", flexDirection: "row", gap: 8, flexWrap: "wrap" } :
+        { display: "flex", flexWrap: "wrap", gap: 8 };
 
   return (
     <div style={{ padding: 16, background: "linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)", borderRadius: 16, border: "1px solid rgba(102, 126, 234, 0.2)", boxShadow: "0 4px 12px rgba(0, 0, 0, 0.08)" }}>
