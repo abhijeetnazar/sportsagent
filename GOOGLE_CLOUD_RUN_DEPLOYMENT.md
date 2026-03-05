@@ -350,6 +350,7 @@ Save this as `deploy.sh` and run it to deploy everything in sequence:
 #!/bin/bash
 set -e
 
+gcloud config set project "ea-moonshot"
 PROJECT_ID=$(gcloud config get-value project)
 REGION="us-central1"
 REGISTRY="$REGION-docker.pkg.dev/$PROJECT_ID/sportsagent"
